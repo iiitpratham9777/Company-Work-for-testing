@@ -8,6 +8,17 @@ def test_valid_simple_select():
     assert "LIMIT" in out.upper()
 
 
+def test_count_star_allowed():
+    sql = "SELECT COUNT(*) AS row_count FROM replenishment_data"
+    out = validate_sql(sql)
+    assert "COUNT(*)" in out.upper()
+
+
+def test_select_star_rejected():
+    with pytest.raises(SQLValidationError):
+        validate_sql("SELECT * FROM replenishment_data")
+
+
 def test_valid_join_with_alias():
     sql = """
     SELECT SUM(i.current_inventory) FROM current_inventory i

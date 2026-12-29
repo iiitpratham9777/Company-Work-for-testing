@@ -11,6 +11,8 @@ class Settings(BaseSettings):
     GOOGLE_API_KEY: str = ""
     GEMINI_MODEL: str = "gemini-3.5-flash-lite"
 
+    ARTIFACT_CSV: str = "../../artifact.csv"
+
     JWT_SECRET: str = "change-me-please-change-me-32chars"
     JWT_ALGORITHM: str = "HS256"
     JWT_EXPIRE_MINUTES: int = 60

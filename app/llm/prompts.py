@@ -10,6 +10,9 @@ STRICT RULES:
 7. Prefer aggregation (SUM, COUNT, AVG, MIN, MAX) over raw row output.
 8. Always use table aliases (e.g. FROM replenishment_data r).
 9. If the question is ambiguous, choose the most reasonable warehouse analytics interpretation.
+10. For row-count questions, use COUNT(*) AS row_count.
+11. For exact table-row questions, never use SELECT *.
+12. Use PostgreSQL date literals and exact normalized table/column names shown below.
 
 Schema:
 {schema}

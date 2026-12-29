@@ -71,7 +71,15 @@ def validate_sql(sql: str) -> str:
         raise SQLValidationError(f"Unauthorized tables: {sorted(unauthorized)}")
 
     for star in tree.find_all(exp.Star):
-        raise SQLValidationError("Wildcard SELECT (*) is not allowed; request explicit columns")
+        parent = star.parent
+        if not (
+            isinstance(parent, exp.Count)
+            or (
+                isinstance(parent, exp.Func)
+                and parent.sql_name().lower() == "count"
+            )
+        ):
+            raise SQLValidationError("Wildcard SELECT (*) is not allowed; request explicit columns")
 
     allowed_cols_all = set()
     for cols in ALLOWED_SCHEMA.values():

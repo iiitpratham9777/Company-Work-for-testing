@@ -17,14 +17,15 @@ Headers are normalized to lowercase snake_case. Weekly date columns are converte
 
 ## Start locally
 
-Set `GOOGLE_API_KEY` in `.env`. Start PostgreSQL with `docker compose up -d postgres`, then run:
+Set `GOOGLE_API_KEY` in `.env`. Place the six CSV files in `data/csv`, start PostgreSQL with `docker compose up -d postgres`, then run:
 
 ```powershell
-python scripts/load_artifact.py ..\..\artifact.csv
+python scripts/init_schema.py
+python scripts/load_csv_directory.py data/csv
 python scripts/create_readonly_user.py
 uvicorn app.main:app --reload --port 8000
 ```
 
-In another terminal, run `streamlit run frontend/streamlit_app.py`. For Docker, set `ARTIFACT_CSV` to the file path and run `docker compose up --build`; the default compose mount expects `../../artifact.csv`.
+In another terminal, run `streamlit run frontend/streamlit_app.py`. For Docker, run `docker compose up --build`; the default compose mount loads `data/csv`. To use another directory, set `CSV_DIR` in `.env`.
 
 Demo logins: admin/admin123; analyst/analyst123; delhi_manager/delhi123 (warehouse 3A); mumbai_manager/mumbai123 (warehouse 3B).

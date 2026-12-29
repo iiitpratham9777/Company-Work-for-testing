@@ -2,6 +2,7 @@ import asyncio
 import time
 import uuid
 from app.agents.graph import run_agent_pipeline
+from app.services.artifact_service import append_query_result
 from app.services.audit_service import audit_event
 
 async def run_agent(question: str, user_ctx: dict) -> dict:
@@ -40,6 +41,15 @@ async def run_agent(question: str, user_ctx: dict) -> dict:
         rows_returned=final_state.get("row_count"),
         error=final_state.get("error"),
         final_status="ok" if not final_state.get("error") else "error",
+    )
+
+    append_query_result(
+        request_id=request_id,
+        question=question,
+        intent=final_state.get("intent"),
+        generated_sql=final_state.get("generated_sql"),
+        answer=final_state.get("final_answer", "No answer produced."),
+        query_result=final_state.get("query_result", []),
     )
 
     return {
